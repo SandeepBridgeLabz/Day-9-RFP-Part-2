@@ -10,17 +10,18 @@ public class EmployeeWageComputation {
 
         int empCheck = (int) (Math.floor(Math.random() * 10) % 3);
 
-        if (empCheck == IS_PART_TIME) {
+        switch (empCheck) {
 
-            empHrs = 4;
-        }
-        else if (empCheck == IS_FULL_TIME) {
+            case IS_PART_TIME:
+                empHrs = 4;
+                break;
 
-            empHrs = 8;
-        }
-        else {
+            case IS_FULL_TIME:
+                empHrs = 8;
+                break;
 
-            empHrs = 0;
+            default:
+                empHrs = 0;
         }
 
         int empWage = empHrs * EMP_RATE_PER_HOUR;
