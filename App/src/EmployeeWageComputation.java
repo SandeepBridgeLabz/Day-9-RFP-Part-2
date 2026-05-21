@@ -2,11 +2,12 @@ public class EmployeeWageComputation {
 
     public static final int IS_PART_TIME = 1;
     public static final int IS_FULL_TIME = 2;
+
     public static final int EMP_RATE_PER_HOUR = 20;
     public static final int NUM_OF_WORKING_DAYS = 20;
     public static final int MAX_HRS_IN_MONTH = 100;
 
-    public static void main(String[] args) {
+    public static int computeEmpWage() {
 
         int totalEmpHrs = 0;
         int totalWorkingDays = 0;
@@ -36,7 +37,12 @@ public class EmployeeWageComputation {
             totalEmpHrs += empHrs;
         }
 
-        int totalEmpWage = totalEmpHrs * EMP_RATE_PER_HOUR;
+        return totalEmpHrs * EMP_RATE_PER_HOUR;
+    }
+
+    public static void main(String[] args) {
+
+        int totalEmpWage = computeEmpWage();
 
         System.out.println("Total Employee Wage : " + totalEmpWage);
     }
