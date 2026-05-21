@@ -1,19 +1,18 @@
-public class EmployeeWageComputation {
+class EmployeeWageComputation {
 
     public static final int IS_PART_TIME = 1;
     public static final int IS_FULL_TIME = 2;
 
-    public static final int EMP_RATE_PER_HOUR = 20;
-    public static final int NUM_OF_WORKING_DAYS = 20;
-    public static final int MAX_HRS_IN_MONTH = 100;
-
-    public static int computeEmpWage() {
+    public static int computeEmpWage(String company,
+                                     int empRatePerHour,
+                                     int numOfWorkingDays,
+                                     int maxHrsInMonth) {
 
         int totalEmpHrs = 0;
         int totalWorkingDays = 0;
 
-        while (totalEmpHrs <= MAX_HRS_IN_MONTH &&
-                totalWorkingDays < NUM_OF_WORKING_DAYS) {
+        while (totalEmpHrs <= maxHrsInMonth &&
+                totalWorkingDays < numOfWorkingDays) {
 
             totalWorkingDays++;
 
@@ -37,13 +36,17 @@ public class EmployeeWageComputation {
             totalEmpHrs += empHrs;
         }
 
-        return totalEmpHrs * EMP_RATE_PER_HOUR;
+        int totalEmpWage = totalEmpHrs * empRatePerHour;
+
+        System.out.println("Company : " + company);
+        System.out.println("Total Employee Wage : " + totalEmpWage);
+
+        return totalEmpWage;
     }
 
     public static void main(String[] args) {
 
-        int totalEmpWage = computeEmpWage();
-
-        System.out.println("Total Employee Wage : " + totalEmpWage);
+        computeEmpWage("TCS", 20, 20, 100);
+        computeEmpWage("Infosys", 25, 22, 120);
     }
 }
